@@ -1,0 +1,31 @@
+---
+layout: default
+title: Home
+---
+
+<div class="hero-section">
+    <h1>{{ site.title }}</h1>
+    <p class="lead">{{ site.description }}</p>
+    <p>By <strong>{{ site.author }}</strong></p>
+    
+    <div class="paper-links">
+        <a href="/paper" class="btn btn-primary">Read Paper</a>
+        <a href="https://github.com/ryyzn9/AuON" class="btn btn-secondary">View Code</a>
+    </div>
+    </div>
+
+<div class="abstract-preview">
+    <h2>Abstract</h2>
+    <p>Orthogonal gradient updates have recently been proposed as a promising direction for optimization in machine learning, but traditional approaches such as SVD/QR decomposition incur prohibitive computational costs O(n³) and underperform due to applying momentum after the strict orthogonalization...</p>
+    <a href="/paper#abstract">Read full abstract →</a>
+</div>
+
+<div class="key-contributions">
+    <h2>Key Contributions</h2>
+    <ul>
+        <li><strong>AuON Algorithm:</strong> Linear-time optimizer achieving remarkable performance without producing semi-orthogonal matrices</li>
+        <li><strong>Hyperbolic Scaling:</strong> Novel approach using hyperbolic cosine RMS scaling transformations</li>
+        <li><strong>Hybrid Method:</strong> Combined approach with one iteration of Newton-Schulz Algorithm</li>
+        <li><strong>Empirical Validation:</strong> Demonstrated effectiveness on vision and language benchmarks</li>
+    </ul>
+</div>

@@ -1,0 +1,119 @@
+---
+layout: default
+title: Full Paper
+---
+
+<article class="paper">
+    <header>
+        <h1>{{ site.title }}</h1>
+        <p class="author">{{ site.author }} | <a href="mailto:{{ site.email }}">{{ site.email }}</a></p>
+        <p class="date">{{ site.time | date: "%B %Y" }}</p>
+    </header>
+
+    <section id="abstract">
+        <h2>Abstract</h2>
+        <p>Orthogonal gradient updates have recently been proposed as a promising direction for optimization in machine learning, but traditional approaches such as SVD/QR decomposition incur prohibitive computational costs \(O(n^3)\) and underperform due to applying momentum after the strict orthogonalization, compared to well-tuned SGD-Momentum...</p>
+    </section>
+
+    <section id="introduction">
+        <h2>Introduction</h2>
+        <blockquote>
+            "If you want to achieve extraordinary progress in AI, you should enhance the optimizer, as it fundamentally determines how models learn."
+        </blockquote>
+        <p>Optimization in deep neural networks remains a primary challenge, particularly due to the ill-conditioning of gradient and momentum updates...</p>
+        
+        <figure>
+            <img src="/assets/images/all2.png" alt="Newton-Schultz process visualization" class="img-fluid">
+            <figcaption>Visualization of the Newton–Schultz process (0.5) over 5 iterations, compared with AuON and Hybrid-AuON.</figcaption>
+        </figure>
+    </section>
+
+    <section id="methods">
+        <h2>Methods</h2>
+        <h3>Nonlinear reshaping via hyperbolic cosine RMS scaling</h3>
+        <p>Our main goal is to keep all the updated directions under unit spectral norm and remove the harmful directions. The overall equation is:</p>
+        
+        <div class="math-block">
+            \[ X = \frac{G}{\|G\| + 10^{-7}} \]
+            \[ \text{update} = X \]
+            \[ x = \cosh(\text{update}) \]
+            \[ \text{rms} = \sqrt{\frac{1}{N} \sum_{i=1}^{N} x_i^2} \]
+            \[ G = \frac{\text{update}}{\text{rms} + 10^{-8}} \]
+        </div>
+
+        <figure>
+            <img src="/assets/images/auon2.png" alt="Computation efficiency comparison" class="img-fluid">
+            <figcaption>Comparison of computation efficiency of different methods on (n×n) random matrices</figcaption>
+        </figure>
+    </section>
+
+    <section id="experiments">
+        <h2>Experiments</h2>
+        <h3>Language Modeling Results</h3>
+        <table class="table table-striped">
+            <thead>
+                <tr>
+                    <th>Optimizer</th>
+                    <th>Total Params</th>
+                    <th>Time (s)</th>
+                    <th>Loss</th>
+                    <th>Accuracy</th>
+                    <th>PPL</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>AuON</td>
+                    <td>40,901,120</td>
+                    <td>1919.2</td>
+                    <td>0.4305</td>
+                    <td>0.8667</td>
+                    <td>1.54</td>
+                </tr>
+                <tr>
+                    <td>AdamW</td>
+                    <td>40,901,120</td>
+                    <td>1918.9</td>
+                    <td>0.0686</td>
+                    <td>0.9846</td>
+                    <td>1.07</td>
+                </tr>
+                <tr>
+                    <td>Hybrid-AuON</td>
+                    <td>40,901,120</td>
+                    <td>2285.4</td>
+                    <td>0.0422</td>
+                    <td>0.9908</td>
+                    <td>1.04</td>
+                </tr>
+                <tr>
+                    <td>MuON</td>
+                    <td>40,901,120</td>
+                    <td>2303.6</td>
+                    <td>0.0375</td>
+                    <td>0.9919</td>
+                    <td>1.04</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <figure>
+            <img src="/assets/images/scr.png" alt="Training curves" class="img-fluid">
+            <figcaption>Training and validation curves on CIFAR-10 with AdamW and AuON optimizers</figcaption>
+        </figure>
+    </section>
+
+    <section id="conclusion">
+        <h2>Conclusion</h2>
+        <p>In this paper, we focus on the linear time optimizer that has unit-spectral-norm and other semi-orthogonal properties needed for stabilized training without the need for proper semi-orthogonalization...</p>
+    </section>
+</article>
+
+<script type="text/javascript" async
+  src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.7/MathJax.js?config=TeX-MML-AM_CHTML">
+</script>
+<script type="text/x-mathjax-config">
+MathJax.Hub.Config({
+  tex2jax: {inlineMath: [["\\(","\\)"]]}
+});
+</script>
