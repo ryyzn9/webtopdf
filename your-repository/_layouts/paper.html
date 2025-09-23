@@ -1,0 +1,93 @@
+---
+layout: default
+---
+
+<article class="paper-layout">
+  <header class="paper-header">
+    <h1 class="paper-title">{{ page.title }}</h1>
+    {%- if page.date -%}
+      <p class="paper-date">
+        <time datetime="{{ page.date | date_to_xmlschema }}" itemprop="datePublished">
+          {%- assign date_format = site.date_format | default: "%b %-d, %Y" -%}
+          {{ page.date | date: date_format }}
+        </time>
+      </p>
+    {%- endif -%}
+    {%- if page.author -%}
+      <p class="paper-author">{{ page.author }}</p>
+    {%- endif -%}
+  </header>
+
+  <div class="paper-content">
+    {{ content }}
+  </div>
+
+  {%- if page.tags.size > 0 -%}
+    <div class="paper-tags">
+      <h3>Tags:</h3>
+      <ul>
+        {%- for tag in page.tags -%}
+          <li>{{ tag }}</li>
+        {%- endfor -%}
+      </ul>
+    </div>
+  {%- endif -%}
+</article>
+
+<style>
+.paper-layout {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+.paper-header {
+  text-align: center;
+  margin-bottom: 40px;
+  border-bottom: 2px solid #e1e4e8;
+  padding-bottom: 20px;
+}
+
+.paper-title {
+  font-size: 2.5em;
+  color: #2c3e50;
+  margin-bottom: 10px;
+}
+
+.paper-date {
+  color: #666;
+  font-style: italic;
+}
+
+.paper-author {
+  color: #34495e;
+  font-weight: 500;
+}
+
+.paper-content {
+  line-height: 1.8;
+  font-size: 1.1em;
+}
+
+.paper-tags {
+  margin-top: 40px;
+  padding-top: 20px;
+  border-top: 1px solid #e1e4e8;
+}
+
+.paper-tags ul {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.paper-tags li {
+  background-color: #f1f3f4;
+  padding: 5px 12px;
+  border-radius: 15px;
+  font-size: 0.9em;
+  color: #5f6368;
+}
+</style>
